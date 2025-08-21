@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animazioni Scroll</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 50px;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: white;
+  }
+
+  .section {
+    margin: 100px 0;
+    opacity: 0;
+    transform: translateX(-100px);
+    transition: all 1s ease-out;
+  }
+
+  .section.right {
+    transform: translateX(100px);
+  }
+
+  .visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  h2, p {
+    font-size: 2em;
+    text-align: center;
+  }
+
+  img {
+    width: 300px;
+    max-width: 90%;
+    display: block;
+    margin: 20px auto;
+    transition: all 1s ease-out;
+  }
+</style>
+</head>
+<body>
+
+<h2 class="section">Benvenuto nel mio sito!</h2>
+<p class="section">Scorri per vedere animazioni di testi e immagini.</p>
+
+<img class="section right" src="https://via.placeholder.com/300x200.png?text=Foto+1">
+<h2 class="section">Titolo che appare da sinistra</h2>
+<p class="section">Paragrafo che scorre in modo elegante.</p>
+
+<img class="section right" src="https://via.placeholder.com/300x200.png?text=Foto+2">
+<h2 class="section">Altra sezione</h2>
+<p class="section">Puoi aggiungere tutte le scritte che vuoi.</p>
+
+<img class="section right" src="https://via.placeholder.com/300x200.png?text=Foto+3">
+
+<script>
+const sections = document.querySelectorAll('.section');
+
+function checkScroll() {
+  const triggerBottom = window.innerHeight * 0.85;
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if(sectionTop < triggerBottom){
+      section.classList.add('visible');
+    }
+  });
+}
+
+window.addEventListener('scroll', checkScroll);
+checkScroll();
+</script>
+
+</body>
+</html>
